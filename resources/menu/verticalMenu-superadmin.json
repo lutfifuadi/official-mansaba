@@ -1,7 +1,7 @@
 {
   "menu": [
     {
-      "url": "/admin/dashboard",
+      "url": "/admin/dasbor",
       "name": "Dashboard",
       "icon": "menu-icon icon-base ti tabler-dashboard",
       "slug": "admin.dashboard"
@@ -10,37 +10,37 @@
       "menuHeader": "Manajemen Konten"
     },
     {
-      "url": "/admin/news",
+      "url": "/admin/berita",
       "name": "Berita",
       "icon": "menu-icon icon-base ti tabler-news",
       "slug": "admin.news"
     },
     {
-      "url": "/admin/announcements",
+      "url": "/admin/pengumuman",
       "name": "Pengumuman",
       "icon": "menu-icon icon-base ti tabler-speakerphone",
       "slug": "admin.announcements"
     },
     {
-      "url": "/admin/achievements",
+      "url": "/admin/prestasi",
       "name": "Prestasi",
       "icon": "menu-icon icon-base ti tabler-trophy",
       "slug": "admin.achievements"
     },
     {
-      "url": "/admin/extracurriculars",
+      "url": "/admin/ekstrakurikuler",
       "name": "Ekstrakurikuler",
       "icon": "menu-icon icon-base ti tabler-users-group",
       "slug": "admin.extracurriculars"
     },
     {
-      "url": "/admin/services",
+      "url": "/admin/layanan",
       "name": "Layanan",
       "icon": "menu-icon icon-base ti tabler-apps",
       "slug": "admin.services"
     },
     {
-      "url": "/admin/galleries",
+      "url": "/admin/galeri",
       "name": "Galeri",
       "icon": "menu-icon icon-base ti tabler-photo",
       "slug": "admin.galleries"
@@ -54,7 +54,7 @@
       "slug": "daftar-ulang",
       "submenu": [
         {
-          "url": "/admin/daftar-ulang/dashboard",
+          "url": "/admin/daftar-ulang/dasbor",
           "name": "Ringkasan",
           "slug": "daftar-ulang.dashboard"
         },
@@ -64,7 +64,7 @@
           "slug": "daftar-ulang.index"
         },
         {
-          "url": "/admin/daftar-ulang-siswa",
+          "url": "/admin/daftar-ulang/siswa",
           "name": "Data Siswa",
           "slug": "daftar-ulang-siswa.index"
         },
@@ -88,25 +88,25 @@
       "menuHeader": "Konfigurasi"
     },
     {
-      "url": "/admin/menus",
+      "url": "/admin/menu",
       "name": "Menu Navigasi",
       "icon": "menu-icon icon-base ti tabler-menu-2",
       "slug": "admin.menus"
     },
     {
-      "url": "/admin/settings",
+      "url": "/admin/pengaturan",
       "name": "Pengaturan Aplikasi",
       "icon": "menu-icon icon-base ti tabler-settings",
       "slug": "admin.settings"
     },
     {
-      "url": "/admin/theme",
+      "url": "/admin/tema",
       "name": "Tema & Tampilan",
       "icon": "menu-icon icon-base ti tabler-palette",
       "slug": "admin.theme"
     },
     {
-      "url": "/admin/users",
+      "url": "/admin/pengguna",
       "name": "Manajemen Pengguna",
       "icon": "menu-icon icon-base ti tabler-users",
       "slug": "admin.users"
@@ -115,7 +115,7 @@
       "menuHeader": "Akun"
     },
     {
-      "url": "/admin/profile",
+      "url": "/admin/profil",
       "name": "Profil Saya",
       "icon": "menu-icon icon-base ti tabler-user",
       "slug": "admin.profile"

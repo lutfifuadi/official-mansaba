@@ -23,29 +23,31 @@
 
   <div class="toast-container position-fixed top-0 end-0 p-3" id="toast-container" style="z-index: 9999;"></div>
 
-  <div class="card">
-    <div class="card-header border-bottom d-flex justify-content-between align-items-center">
-      <div class="d-flex align-items-center">
-        <div class="avatar avatar-sm me-3">
-          <span class="avatar-initial rounded bg-label-secondary">
-            <i class="icon-base ti tabler-menu-2"></i>
-          </span>
-        </div>
-        <h5 class="card-title mb-0">Menu Navigasi Publik</h5>
+  <div class="mansaba-page-head d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="d-flex align-items-center gap-3">
+      <div class="mansaba-page-icon mansaba-icon-emerald">
+        <i class="icon-base ti tabler-menu-2"></i>
       </div>
       <div>
-        <a href="{{ url('/') }}" target="_blank" class="btn btn-outline-secondary me-2">
-          <i class="icon-base ti tabler-eye me-1"></i> Lihat Hasil
-        </a>
-        <button type="button" class="btn btn-outline-danger me-2" onclick="window.location.reload()">
-          <i class="icon-base ti tabler-refresh me-1"></i> Reset
-        </button>
-        <button type="button" class="btn btn-primary" id="btn-save-menu">
-          <i class="icon-base ti tabler-device-floppy me-1"></i> Simpan Semua
-        </button>
+        <h5 class="mansaba-page-title mb-0">Menu Navigasi Publik</h5>
+        <p class="mansaba-page-subtitle">Atur urutan dan tautan navigasi pada website resmi</p>
       </div>
     </div>
-    <div class="card-body p-4">
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{{ url('/') }}" target="_blank" rel="noopener" class="mansaba-btn-outline">
+        <i class="icon-base ti tabler-eye"></i> Lihat Hasil
+      </a>
+      <button type="button" class="btn btn-outline-danger" onclick="window.location.reload()">
+        <i class="icon-base ti tabler-refresh me-1"></i> Muat Ulang
+      </button>
+      <button type="button" class="mansaba-btn-primary" id="btn-save-menu">
+        <i class="icon-base ti tabler-device-floppy"></i> Simpan Semua
+      </button>
+    </div>
+  </div>
+
+  <div class="mansaba-panel">
+    <div class="mansaba-panel-body">
       <p class="text-muted mb-4">
         <i class="icon-base ti tabler-info-circle me-1"></i>
         Seret (<i class="icon-base ti tabler-grip-vertical"></i>) item untuk mengurutkan. Klik tombol "Simpan Semua" untuk menyimpan perubahan.

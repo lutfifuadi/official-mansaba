@@ -6,27 +6,24 @@ use Illuminate\Support\Facades\Route;
   @if (isset($menu))
     @foreach ($menu as $submenu)
 
-    {{-- active menu method --}}
+    {{-- active menu method (supports both prefixed and unprefixed route names) --}}
     @php
       $activeClass = null;
-      $active = $configData["layout"] === 'vertical' ? 'active open':'active';
-      $currentRouteName =  Route::currentRouteName();
+      $active = $configData["layout"] === 'vertical' ? 'active open' : 'active';
+      $currentRouteName = Route::currentRouteName() ?? '';
+      $normalizedRoute = preg_replace('/^admin\./', '', $currentRouteName);
+      $slugs = is_array($submenu->slug) ? $submenu->slug : [$submenu->slug];
 
-      if ($currentRouteName === $submenu->slug) {
+      foreach ($slugs as $slug) {
+        if ($currentRouteName === $slug || $normalizedRoute === $slug) {
           $activeClass = 'active';
-      }
-      elseif (isset($submenu->submenu)) {
-        if (gettype($submenu->slug) === 'array') {
-          foreach($submenu->slug as $slug){
-            if (str_contains($currentRouteName,$slug) and strpos($currentRouteName,$slug) === 0) {
-                $activeClass = $active;
-            }
-          }
+          break;
         }
-        else{
-          if (str_contains($currentRouteName,$submenu->slug) and strpos($currentRouteName,$submenu->slug) === 0) {
-            $activeClass = $active;
-          }
+        // Highlight resource sub-pages (e.g. daftar-ulang-siswa.create / .edit)
+        $baseSlug = preg_replace('/\.index$/', '', $slug);
+        if ($baseSlug !== 'daftar-ulang' && (str_starts_with($normalizedRoute, $baseSlug . '.') || str_starts_with($currentRouteName, $baseSlug . '.'))) {
+          $activeClass = isset($submenu->submenu) ? $active : 'active';
+          break;
         }
       }
     @endphp

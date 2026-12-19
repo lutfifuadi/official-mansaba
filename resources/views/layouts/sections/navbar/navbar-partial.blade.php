@@ -1,17 +1,59 @@
 @php
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
+$currentRoute = Route::currentRouteName() ?? '';
+$roleMap = [
+    'super_admin' => 'Super Admin',
+    'admin' => 'Admin',
+    'operator' => 'Operator',
+    'editor' => 'Editor',
+];
+$userRoleLabel = Auth::check() ? ($roleMap[Auth::user()->role] ?? ucfirst((string) Auth::user()->role)) : 'Tamu';
+
+$pageLabelMap = [
+    'admin.dashboard' => 'Dasbor',
+    'admin.news' => 'Berita',
+    'admin.announcements' => 'Pengumuman',
+    'admin.achievements' => 'Prestasi',
+    'admin.extracurriculars' => 'Ekstrakurikuler',
+    'admin.services' => 'Layanan',
+    'admin.galleries' => 'Galeri',
+    'admin.daftar-ulang.dashboard' => 'Ringkasan Daftar Ulang',
+    'admin.daftar-ulang.index' => 'Verifikasi Daftar Periksa',
+    'admin.daftar-ulang-siswa' => 'Data Siswa Daftar Ulang',
+    'admin.daftar-ulang-periode' => 'Periode Daftar Ulang',
+    'admin.visits' => 'Statistik Pengunjung',
+    'admin.menus' => 'Menu Navigasi',
+    'admin.settings' => 'Pengaturan Aplikasi',
+    'admin.theme' => 'Tema & Tampilan',
+    'admin.users' => 'Manajemen Pengguna',
+    'admin.profile' => 'Profil Saya',
+];
+
+$navPageTitle = trim($__env->yieldContent('title'));
+if ($navPageTitle === '') {
+    foreach ($pageLabelMap as $key => $label) {
+        if ($currentRoute === $key || str_starts_with($currentRoute, $key . '.')) {
+            $navPageTitle = $label;
+            break;
+        }
+    }
+}
+if ($navPageTitle === '') {
+    $navPageTitle = 'Portal Admin';
+}
+$todayLabel = \Carbon\Carbon::now()->locale('id')->translatedFormat('D, d M Y');
 @endphp
 
 <!--  Brand demo (display only for navbar-full and hide on below xl) -->
 @if (isset($navbarFull))
 <div class="navbar-brand app-brand demo d-none d-xl-flex py-0 me-4 ms-0">
-  <a href="{{ url('/') }}" class="app-brand-link">
+  <a href="{{ route('admin.dashboard') }}" class="app-brand-link">
     <span class="app-brand-logo demo">@include('_partials.macros')</span>
     <span class="app-brand-text demo menu-text fw-bold">{{ config('variables.templateName') }}</span>
   </a>
 
-  <!-- Display menu close icon only for horizontal-menu with navbar-full -->
   @if (isset($menuHorizontal))
   <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-xl-none">
     <i class="icon-base ti tabler-x icon-sm d-flex align-items-center justify-content-center"></i>
@@ -20,161 +62,131 @@ use Illuminate\Support\Facades\Route;
 </div>
 @endif
 
-<!-- ! Not required for layout-without-menu -->
+<!-- Mobile sidebar toggle -->
 @if (!isset($navbarHideToggle))
 <div
-  class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0{{ isset($menuHorizontal) ? ' d-xl-none ' : '' }} {{ isset($contentNavbar) ? ' d-xl-none ' : '' }}">
-  <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+  class="layout-menu-toggle navbar-nav align-items-xl-center me-3 me-xl-0{{ isset($menuHorizontal) ? ' d-xl-none ' : '' }} {{ isset($contentNavbar) ? ' d-xl-none ' : '' }}">
+  <a class="nav-item nav-link mansaba-nav-icon-btn" href="javascript:void(0)" aria-label="Buka menu">
     <i class="icon-base ti tabler-menu-2 icon-md"></i>
   </a>
 </div>
 @endif
 
-<div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
-  @if ($configData['hasCustomizer'] == true)
-  <!-- Style Switcher -->
-  <div class="navbar-nav align-items-center">
-    <li class="nav-item dropdown me-2 me-xl-0">
-      <a class="nav-link dropdown-toggle hide-arrow" id="nav-theme" href="javascript:void(0);"
-        data-bs-toggle="dropdown">
+<div class="navbar-nav-right d-flex align-items-center w-100" id="navbar-collapse">
+  <!-- Left: Context Breadcrumb & Page Title -->
+  <div class="mansaba-nav-context d-flex flex-column justify-content-center me-auto min-w-0">
+    <div class="mansaba-nav-breadcrumb d-none d-sm-flex align-items-center gap-1">
+      <a href="{{ route('admin.dashboard') }}" class="mansaba-nav-crumb-link">Portal Admin</a>
+      <i class="icon-base ti tabler-chevron-right mansaba-nav-crumb-sep"></i>
+      <span class="text-truncate">{{ $navPageTitle }}</span>
+    </div>
+    <h6 class="mansaba-nav-title mb-0 text-truncate">{{ $navPageTitle }}</h6>
+  </div>
+
+  <!-- Right: Utilities & User Menu -->
+  <ul class="navbar-nav flex-row align-items-center ms-auto gap-2">
+    <!-- Compact Date Badge -->
+    <li class="nav-item d-none d-lg-flex align-items-center">
+      <span class="mansaba-nav-date">
+        <i class="icon-base ti tabler-calendar-event"></i>
+        <span>{{ $todayLabel }}</span>
+      </span>
+    </li>
+
+    @if ($configData['hasCustomizer'] == true)
+    <!-- Style Switcher -->
+    <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle hide-arrow mansaba-nav-icon-btn" id="nav-theme" href="javascript:void(0);"
+        data-bs-toggle="dropdown" title="Ubah mode tampilan">
         <i class="icon-base ti tabler-sun icon-md theme-icon-active"></i>
-        <span class="d-none ms-2" id="nav-theme-text">Toggle theme</span>
       </a>
-      <ul class="dropdown-menu dropdown-menu-start" aria-labelledby="nav-theme-text">
+      <ul class="dropdown-menu dropdown-menu-end mansaba-nav-dropdown" aria-labelledby="nav-theme">
         <li>
-          <button type="button" class="dropdown-item align-items-center active" data-bs-theme-value="light"
+          <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="light"
             aria-pressed="false">
-            <span><i class="icon-base ti tabler-sun icon-22px me-3" data-icon="sun"></i>Light</span>
+            <i class="icon-base ti tabler-sun me-2"></i><span>Terang</span>
           </button>
         </li>
         <li>
-          <button type="button" class="dropdown-item align-items-center" data-bs-theme-value="dark" aria-pressed="true">
-            <span><i class="icon-base ti tabler-moon-stars icon-22px me-3" data-icon="moon-stars"></i>Dark</span>
+          <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="true">
+            <i class="icon-base ti tabler-moon-stars me-2"></i><span>Gelap</span>
           </button>
         </li>
         <li>
-          <button type="button" class="dropdown-item align-items-center" data-bs-theme-value="system"
+          <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="system"
             aria-pressed="false">
-            <span><i class="icon-base ti tabler-device-desktop-analytics icon-22px me-3"
-                data-icon="device-desktop-analytics"></i>System</span>
+            <i class="icon-base ti tabler-device-desktop-analytics me-2"></i><span>Sistem</span>
           </button>
         </li>
       </ul>
     </li>
-  </div>
-  <!-- / Style Switcher-->
-  @endif
-  <ul class="navbar-nav flex-row align-items-center ms-auto">
-    <!-- User -->
-    <li class="nav-item navbar-dropdown dropdown-user dropdown">
-      <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
-        <div class="avatar avatar-online">
-          <img src="{{ Auth::user() ? Auth::user()->profile_photo_url : asset('assets/img/avatars/1.png') }}" alt
-            class="rounded-circle" />
-        </div>
-      </a>
-      <ul class="dropdown-menu dropdown-menu-end">
-        <li>
-          <a class="dropdown-item mt-0"
-            href="{{ Route::has('admin.profile') ? route('admin.profile') : 'javascript:void(0);' }}">
-            <div class="d-flex align-items-center">
-              <div class="flex-shrink-0 me-2">
-                <div class="avatar avatar-online">
-                  <img src="{{ Auth::user() ? Auth::user()->profile_photo_url : asset('assets/img/avatars/1.png') }}"
-                    alt class="rounded-circle" />
-                </div>
-              </div>
-              <div class="flex-grow-1">
-                <h6 class="mb-0">
-                  @if (Auth::check())
-                  {{ Auth::user()->name }}
-                  @else
-                  John Doe
-                  @endif
-                </h6>
-                <small class="text-body-secondary">Admin</small>
-              </div>
-            </div>
-          </a>
-        </li>
-        <li>
-          <div class="dropdown-divider my-1 mx-n2"></div>
-        </li>
-        <li>
-          <a class="dropdown-item"
-            href="{{ Route::has('admin.profile') ? route('admin.profile') : 'javascript:void(0);' }}">
-            <i class="icon-base ti tabler-user me-3 icon-md"></i><span class="align-middle">My Profile</span> </a>
-        </li>
-        @if (Auth::check() && Laravel\Jetstream\Jetstream::hasApiFeatures())
-        <li>
-          <a class="dropdown-item" href="{{ route('api-tokens.index') }}">
-            <i class="icon-base ti tabler-settings me-3 icon-md"></i><span class="align-middle">API Tokens</span> </a>
-        </li>
-        @endif
-        @if (Auth::User() && Laravel\Jetstream\Jetstream::hasTeamFeatures())
-        <li>
-          <div class="dropdown-divider my-1 mx-n2"></div>
-        </li>
-        <li>
-          <h6 class="dropdown-header">Manage Team</h6>
-        </li>
-        <li>
-          <div class="dropdown-divider my-1"></div>
-        </li>
-        <li>
-          <a class="dropdown-item"
-            href="{{ Auth::user() ? route('teams.show', Auth::user()->currentTeam->id) : 'javascript:void(0)' }}">
-            <i class="icon-base bx bx-cog icon-md me-3"></i><span>Team Settings</span>
-          </a>
-        </li>
-        @can('create', Laravel\Jetstream\Jetstream::newTeamModel())
-        <li>
-          <a class="dropdown-item" href="{{ route('teams.create') }}">
-            <i class="icon-base bx bx-user icon-md me-3"></i><span>Create New Team</span>
-          </a>
-        </li>
-        @endcan
-        @if (Auth::user()->allTeams()->count() > 1)
-        <li>
-          <div class="dropdown-divider my-1"></div>
-        </li>
-        <li>
-          <h6 class="dropdown-header">Switch Teams</h6>
-        </li>
-        <li>
-          <div class="dropdown-divider my-1"></div>
-        </li>
-        @endif
-        @if (Auth::user())
-        @foreach (Auth::user()->allTeams() as $team)
-        {{-- Below commented code read by artisan command while installing jetstream. !! Do not remove if you want to use jetstream. --}}
+    @endif
 
-        {{-- <x-switchable-team :team="$team" /> --}}
-        @endforeach
-        @endif
-        @endif
-        <li>
-          <div class="dropdown-divider my-1 mx-n2"></div>
+    <!-- Quick Link: Public Website -->
+    <li class="nav-item d-none d-sm-flex">
+      <a class="nav-link mansaba-nav-icon-btn" href="{{ url('/') }}" target="_blank" rel="noopener" title="Lihat Website Publik" aria-label="Lihat Website Publik">
+        <i class="icon-base ti tabler-world icon-md"></i>
+      </a>
+    </li>
+
+    <!-- Subtle vertical divider -->
+    <li class="nav-item d-none d-sm-flex align-items-center">
+      <span class="mansaba-nav-divider"></span>
+    </li>
+
+    <!-- User Dropdown -->
+    <li class="nav-item navbar-dropdown dropdown-user dropdown">
+      <a class="nav-link dropdown-toggle hide-arrow mansaba-nav-user-btn" href="javascript:void(0);" data-bs-toggle="dropdown">
+        <div class="mansaba-nav-avatar avatar-online">
+          <img src="{{ Auth::user() ? Auth::user()->profile_photo_url : asset('assets/img/avatars/1.png') }}" alt="{{ Auth::user()->name ?? 'Pengguna' }}" />
+        </div>
+        <div class="d-none d-md-flex flex-column text-start lh-sm">
+          <span class="mansaba-nav-user-name text-truncate">{{ Auth::check() ? Auth::user()->name : 'Pengguna' }}</span>
+          <span class="mansaba-nav-user-role">{{ $userRoleLabel }}</span>
+        </div>
+        <i class="icon-base ti tabler-chevron-down d-none d-md-inline-flex mansaba-nav-user-caret"></i>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end mansaba-nav-dropdown">
+        <li class="mansaba-dropdown-head">
+          <div class="d-flex align-items-center gap-2">
+            <div class="mansaba-nav-avatar">
+              <img src="{{ Auth::user() ? Auth::user()->profile_photo_url : asset('assets/img/avatars/1.png') }}" alt="{{ Auth::user()->name ?? 'Pengguna' }}" />
+            </div>
+            <div class="min-w-0">
+              <div class="mansaba-nav-user-name text-truncate">{{ Auth::check() ? Auth::user()->name : 'Pengguna' }}</div>
+              <div class="mansaba-nav-user-role">{{ $userRoleLabel }}</div>
+            </div>
+          </div>
         </li>
+        <li><div class="dropdown-divider my-1"></div></li>
+        <li>
+          <a class="dropdown-item" href="{{ Route::has('admin.profile') ? route('admin.profile') : 'javascript:void(0);' }}">
+            <i class="icon-base ti tabler-user me-2"></i><span>Profil Saya</span>
+          </a>
+        </li>
+        @if (Auth::check() && in_array(Auth::user()->role, ['super_admin', 'admin']) && Route::has('admin.settings.index'))
+        <li>
+          <a class="dropdown-item" href="{{ route('admin.settings.index') }}">
+            <i class="icon-base ti tabler-settings me-2"></i><span>Pengaturan Aplikasi</span>
+          </a>
+        </li>
+        @endif
+        <li><div class="dropdown-divider my-1"></div></li>
         @if (Auth::check())
         <li>
-          <a class="dropdown-item" href="{{ route('logout') }}"
+          <a class="dropdown-item mansaba-dropdown-logout" href="{{ route('logout') }}"
             onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-            <i class="icon-base bx bx-power-off icon-md me-3"></i><span>Logout</span>
+            <i class="icon-base ti tabler-logout me-2"></i><span>Keluar</span>
           </a>
         </li>
-        <form method="POST" id="logout-form" action="{{ route('logout') }}">
+        <form method="POST" id="logout-form" action="{{ route('logout') }}" class="d-none">
           @csrf
         </form>
         @else
         <li>
-          <div class="d-grid px-2 pt-2 pb-1">
-            <a class="btn btn-sm btn-danger d-flex"
-              href="{{ Route::has('login') ? route('login') : url('auth/login-basic') }}" target="_blank">
-              <small class="align-middle">Login</small>
-              <i class="icon-base ti tabler-login ms-2 icon-14px"></i>
-            </a>
-          </div>
+          <a class="dropdown-item" href="{{ Route::has('login') ? route('login') : url('auth/login-basic') }}">
+            <i class="icon-base ti tabler-login me-2"></i><span>Masuk</span>
+          </a>
         </li>
         @endif
       </ul>

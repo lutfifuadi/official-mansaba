@@ -8,6 +8,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Route;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -18,6 +19,11 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        Route::resourceVerbs([
+            'create' => 'tambah',
+            'edit' => 'ubah',
+        ]);
+
         Vite::usePreloadTagAttributes(fn () => false);
 
         Vite::useScriptTagAttributes(fn () => ['data-cfasync' => 'false']);

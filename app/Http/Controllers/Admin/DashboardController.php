@@ -46,11 +46,14 @@ class DashboardController extends Controller
         $totalPublishedPercent = $totalAll > 0 ? round($totalPublished / $totalAll * 100) : 0;
 
         $weeklyPublish = [];
+        $weeklyLabels = [];
         $weeklyBreakdown = ['news' => 0, 'gallery' => 0, 'achievement' => 0];
         for ($i = 6; $i >= 0; $i--) {
-            $date = now()->subDays($i)->format('Y-m-d');
+            $dateObj = now()->subDays($i);
+            $date = $dateObj->format('Y-m-d');
             $dayCount = News::where('is_published', true)->whereDate('published_at', $date)->count();
             $weeklyPublish[] = $dayCount;
+            $weeklyLabels[] = $dateObj->locale('id')->translatedFormat('D');
             if ($i < 1) {
                 $weeklyBreakdown['news'] += $dayCount;
                 $weeklyBreakdown['gallery'] += Gallery::whereDate('created_at', $date)->count();
@@ -67,14 +70,39 @@ class DashboardController extends Controller
 
         $recentActivities = collect()
             ->merge(News::latest()->take(3)->get()->map(fn($item) => [
-                'title' => 'Berita: ' . $item->title,
+                'title' => $item->title,
+                'type' => 'Berita',
                 'icon' => 'tabler-news',
-                'color' => 'primary',
-                'time' => $item->created_at->diffForHumans(),
+                'tone' => 'emerald',
+                'time' => $item->created_at->locale('id')->diffForHumans(),
+                'sort' => $item->created_at->timestamp,
+            ]))
+            ->merge(Gallery::latest()->take(2)->get()->map(fn($item) => [
+                'title' => $item->title,
+                'type' => 'Galeri',
+                'icon' => 'tabler-photo',
+                'tone' => 'teal',
+                'time' => $item->created_at->locale('id')->diffForHumans(),
+                'sort' => $item->created_at->timestamp,
+            ]))
+            ->merge(Achievement::latest()->take(2)->get()->map(fn($item) => [
+                'title' => $item->title,
+                'type' => 'Prestasi',
+                'icon' => 'tabler-trophy',
+                'tone' => 'amber',
+                'time' => $item->created_at->locale('id')->diffForHumans(),
+                'sort' => $item->created_at->timestamp,
+            ]))
+            ->merge(Extracurricular::latest()->take(1)->get()->map(fn($item) => [
+                'title' => $item->name,
+                'type' => 'Ekskul',
+                'icon' => 'tabler-users-group',
+                'tone' => 'sky',
+                'time' => $item->created_at->locale('id')->diffForHumans(),
                 'sort' => $item->created_at->timestamp,
             ]))
             ->sortByDesc('sort')
-            ->take(6)
+            ->take(5)
             ->values();
 
         $visitToday = PageView::whereDate('visited_at', today())->count();
@@ -100,7 +128,7 @@ class DashboardController extends Controller
             'totalPengguna',
             'totalPublished', 'totalDraft', 'totalPublishedPercent',
             'beritaPublished', 'galleryPublished',
-            'weeklyPublish', 'weeklyBreakdown',
+            'weeklyPublish', 'weeklyLabels', 'weeklyBreakdown',
             'beritaTerbaru',
             'userRoleCounts', 'recentActivities',
             'visitToday', 'visitTodayUnique', 'visitYesterday', 'visitWeek', 'visitTotal', 'visitTotalUnique',

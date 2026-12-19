@@ -1,3 +1,1777 @@
 [x-cloak] {
     display: none;
 }
+
+/* ==========================================================================
+   MANSABA Admin Vertical Menu — Flat Modern UI (Zero Drop Shadow)
+   ========================================================================== */
+
+#layout-menu.mansaba-sidebar,
+.layout-menu.menu-vertical.mansaba-sidebar {
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    border-inline-end: 1px solid var(--bs-border-color, #e5e7eb);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Hilangkan shadow fade di atas daftar menu saat scroll */
+#layout-menu.mansaba-sidebar .menu-inner-shadow {
+    display: none !important;
+    box-shadow: none !important;
+    background: none !important;
+}
+
+/* Brand Header */
+#layout-menu.mansaba-sidebar .mansaba-sidebar-brand {
+    height: 64px;
+    padding: 0 1rem 0 1.125rem !important;
+    margin: 0 !important;
+    border-bottom: 1px solid var(--bs-border-color, #e5e7eb);
+    flex-shrink: 0;
+}
+
+#layout-menu.mansaba-sidebar .mansaba-brand-logo {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 5px;
+    background-color: rgba(var(--bs-primary-rgb), 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: none !important;
+}
+
+#layout-menu.mansaba-sidebar .mansaba-brand-logo img {
+    height: 24px;
+    width: auto;
+    max-width: 24px;
+    object-fit: contain;
+}
+
+#layout-menu.mansaba-sidebar .mansaba-brand-text {
+    font-size: 0.975rem;
+    letter-spacing: -0.015em;
+    margin-inline-start: 0.65rem;
+    color: var(--bs-heading-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#layout-menu.mansaba-sidebar .mansaba-sidebar-toggle {
+    color: var(--bs-secondary-color);
+    opacity: 0.85;
+    transition: opacity 0.15s ease, color 0.15s ease;
+    box-shadow: none !important;
+}
+
+#layout-menu.mansaba-sidebar .mansaba-sidebar-toggle:hover {
+    opacity: 1;
+    color: var(--bs-primary);
+}
+
+/* Scrollable Inner List */
+#layout-menu.mansaba-sidebar .menu-inner {
+    flex: 1 1 auto;
+    padding: 0.75rem 0.625rem !important;
+    gap: 2px;
+}
+
+/* Section Headers */
+#layout-menu.mansaba-sidebar .menu-header {
+    padding: 0.95rem 0.75rem 0.35rem !important;
+    margin: 0 !important;
+}
+
+#layout-menu.mansaba-sidebar .menu-header::before {
+    display: none !important;
+}
+
+#layout-menu.mansaba-sidebar .menu-header-text {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color);
+}
+
+/* Base Menu Items & Links */
+#layout-menu.mansaba-sidebar .menu-item {
+    margin: 0 !important;
+    width: 100%;
+}
+
+#layout-menu.mansaba-sidebar .menu-link {
+    position: relative;
+    margin: 0 !important;
+    padding: 0.5625rem 0.75rem !important;
+    border-radius: 5px !important;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--bs-body-color);
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    -webkit-font-smoothing: antialiased;
+}
+
+#layout-menu.mansaba-sidebar .menu-link .menu-icon {
+    font-size: 1.15rem;
+    margin-inline-end: 0.65rem;
+    color: var(--bs-secondary-color);
+    opacity: 0.9;
+    transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+/* Hover State (Flat, subtle tint) */
+#layout-menu.mansaba-sidebar .menu-item:not(.active) > .menu-link:hover {
+    background-color: rgba(var(--bs-emphasis-color-rgb, 15, 23, 42), 0.05) !important;
+    color: var(--bs-heading-color);
+    box-shadow: none !important;
+}
+
+#layout-menu.mansaba-sidebar .menu-item:not(.active) > .menu-link:hover .menu-icon {
+    color: var(--bs-heading-color);
+    opacity: 1;
+}
+
+/* Active Leaf Item (Light Mode: Flat Primary Tint + Left Bar) */
+#layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link {
+    background: rgba(var(--bs-primary-rgb), 0.1) !important;
+    background-image: none !important;
+    color: var(--bs-primary) !important;
+    font-weight: 600;
+    box-shadow: none !important;
+}
+
+#layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -0.625rem;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background-color: var(--bs-primary);
+}
+
+#layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link .menu-icon {
+    color: var(--bs-primary) !important;
+    opacity: 1;
+}
+
+/* Active Parent Item with Submenu Open */
+#layout-menu.mansaba-sidebar .menu-item.active.open > .menu-link,
+#layout-menu.mansaba-sidebar .menu-item.open > .menu-link {
+    background-color: rgba(var(--bs-emphasis-color-rgb, 15, 23, 42), 0.045) !important;
+    background-image: none !important;
+    color: var(--bs-heading-color) !important;
+    font-weight: 600;
+    box-shadow: none !important;
+}
+
+#layout-menu.mansaba-sidebar .menu-item.active.open > .menu-link .menu-icon,
+#layout-menu.mansaba-sidebar .menu-item.open > .menu-link .menu-icon {
+    color: var(--bs-primary) !important;
+    opacity: 1;
+}
+
+/* Submenu Tree with Hairline Guide */
+#layout-menu.mansaba-sidebar .menu-sub {
+    margin: 0.25rem 0 0.35rem 1.25rem !important;
+    padding: 0.125rem 0 0.125rem 0.625rem !important;
+    border-inline-start: 1px solid var(--bs-border-color, #e5e7eb);
+    box-shadow: none !important;
+}
+
+#layout-menu.mansaba-sidebar .menu-sub > .menu-item > .menu-link {
+    padding: 0.45rem 0.65rem !important;
+    font-size: 0.84rem;
+    font-weight: 500;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+}
+
+/* Hide Vuexy default circle bullet inside submenu */
+#layout-menu.mansaba-sidebar .menu-sub > .menu-item > .menu-link::before {
+    display: none !important;
+}
+
+#layout-menu.mansaba-sidebar .menu-sub > .menu-item.active > .menu-link {
+    background: rgba(var(--bs-primary-rgb), 0.1) !important;
+    background-image: none !important;
+    color: var(--bs-primary) !important;
+    font-weight: 600;
+    box-shadow: none !important;
+}
+
+/* Toggle Arrow */
+#layout-menu.mansaba-sidebar .menu-toggle::after {
+    right: 0.75rem;
+    width: 0.44rem;
+    height: 0.44rem;
+    border-width: 1.75px 1.75px 0 0;
+    opacity: 0.8;
+}
+
+/* Flat Sidebar Footer */
+#layout-menu.mansaba-sidebar .mansaba-sidebar-footer {
+    flex-shrink: 0;
+    padding: 0.625rem;
+    border-top: 1px solid var(--bs-border-color, #e5e7eb);
+}
+
+#layout-menu.mansaba-sidebar .mansaba-sidebar-footer-link {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 5px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--bs-secondary-color);
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    box-shadow: none !important;
+}
+
+#layout-menu.mansaba-sidebar .mansaba-sidebar-footer-link:hover {
+    background-color: rgba(var(--bs-primary-rgb), 0.08);
+    color: var(--bs-primary);
+}
+
+/* ==========================================================================
+   High-Contrast Crisp Theme for MANSABA Forest Green / Semi-Dark / Dark Sidebar
+   ========================================================================== */
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"],
+.dark-style #layout-menu.mansaba-sidebar {
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .mansaba-sidebar-brand,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .mansaba-sidebar-brand,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .mansaba-sidebar-brand,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .mansaba-sidebar-brand,
+.dark-style #layout-menu.mansaba-sidebar .mansaba-sidebar-brand {
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .mansaba-brand-logo,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .mansaba-brand-logo,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .mansaba-brand-logo,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .mansaba-brand-logo,
+.dark-style #layout-menu.mansaba-sidebar .mansaba-brand-logo {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .mansaba-brand-text,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .mansaba-brand-text,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .mansaba-brand-text,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .mansaba-brand-text,
+.dark-style #layout-menu.mansaba-sidebar .mansaba-brand-text {
+    color: #ffffff !important;
+}
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .mansaba-sidebar-toggle,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .mansaba-sidebar-toggle,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .mansaba-sidebar-toggle,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .mansaba-sidebar-toggle,
+.dark-style #layout-menu.mansaba-sidebar .mansaba-sidebar-toggle {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .mansaba-sidebar-toggle:hover,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .mansaba-sidebar-toggle:hover,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .mansaba-sidebar-toggle:hover,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .mansaba-sidebar-toggle:hover,
+.dark-style #layout-menu.mansaba-sidebar .mansaba-sidebar-toggle:hover {
+    color: #ffffff !important;
+}
+
+/* Section Headers — Tajam & Rapi */
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-header-text,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-header-text,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-header-text,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-header-text,
+.dark-style #layout-menu.mansaba-sidebar .menu-header-text {
+    color: rgba(220, 245, 232, 0.68) !important;
+}
+
+/* Menu Text & Icons — Putih Bersih, Tidak Buram */
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-link,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-link,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-link,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-link,
+.dark-style #layout-menu.mansaba-sidebar .menu-link {
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-link .menu-icon,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-link .menu-icon,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-link .menu-icon,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-link .menu-icon,
+.dark-style #layout-menu.mansaba-sidebar .menu-link .menu-icon {
+    color: rgba(255, 255, 255, 0.85) !important;
+    opacity: 1 !important;
+}
+
+/* Hover State */
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-item:not(.active) > .menu-link:hover,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-item:not(.active) > .menu-link:hover,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-item:not(.active) > .menu-link:hover,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-item:not(.active) > .menu-link:hover,
+.dark-style #layout-menu.mansaba-sidebar .menu-item:not(.active) > .menu-link:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+}
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-item:not(.active) > .menu-link:hover .menu-icon,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-item:not(.active) > .menu-link:hover .menu-icon,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-item:not(.active) > .menu-link:hover .menu-icon,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-item:not(.active) > .menu-link:hover .menu-icon,
+.dark-style #layout-menu.mansaba-sidebar .menu-item:not(.active) > .menu-link:hover .menu-icon {
+    color: #ffffff !important;
+}
+
+/* Active Leaf Item — Flat White Tint + Pure White Text + Mint Accent Bar */
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-item.active:not(.open) > .menu-link,
+.dark-style #layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link {
+    background: rgba(255, 255, 255, 0.16) !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: none !important;
+}
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link::before,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link::before,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link::before,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-item.active:not(.open) > .menu-link::before,
+.dark-style #layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link::before {
+    background-color: #6ee7b7 !important;
+}
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link .menu-icon,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link .menu-icon,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link .menu-icon,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-item.active:not(.open) > .menu-link .menu-icon,
+.dark-style #layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link .menu-icon {
+    color: #6ee7b7 !important;
+}
+
+/* Active Parent Open */
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-item.active.open > .menu-link,
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-item.open > .menu-link,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-item.active.open > .menu-link,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-item.open > .menu-link,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-item.active.open > .menu-link,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-item.open > .menu-link,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-item.active.open > .menu-link,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-item.open > .menu-link,
+.dark-style #layout-menu.mansaba-sidebar .menu-item.active.open > .menu-link,
+.dark-style #layout-menu.mansaba-sidebar .menu-item.open > .menu-link {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+}
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-item.active.open > .menu-link .menu-icon,
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-item.open > .menu-link .menu-icon,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-item.active.open > .menu-link .menu-icon,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-item.open > .menu-link .menu-icon,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-item.active.open > .menu-link .menu-icon,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-item.open > .menu-link .menu-icon,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-item.active.open > .menu-link .menu-icon,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-item.open > .menu-link .menu-icon,
+.dark-style #layout-menu.mansaba-sidebar .menu-item.active.open > .menu-link .menu-icon,
+.dark-style #layout-menu.mansaba-sidebar .menu-item.open > .menu-link .menu-icon {
+    color: #6ee7b7 !important;
+}
+
+/* Submenu Guide & Active Item */
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-sub,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-sub,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-sub,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-sub,
+.dark-style #layout-menu.mansaba-sidebar .menu-sub {
+    border-inline-start-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-sub > .menu-item > .menu-link,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-sub > .menu-item > .menu-link,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-sub > .menu-item > .menu-link,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-sub > .menu-item > .menu-link,
+.dark-style #layout-menu.mansaba-sidebar .menu-sub > .menu-item > .menu-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-sub > .menu-item.active > .menu-link,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-sub > .menu-item.active > .menu-link,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-sub > .menu-item.active > .menu-link,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-sub > .menu-item.active > .menu-link,
+.dark-style #layout-menu.mansaba-sidebar .menu-sub > .menu-item.active > .menu-link {
+    background: rgba(255, 255, 255, 0.16) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+/* Toggle Arrow */
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .menu-toggle::after,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .menu-toggle::after,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .menu-toggle::after,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .menu-toggle::after,
+.dark-style #layout-menu.mansaba-sidebar .menu-toggle::after {
+    border-color: rgba(255, 255, 255, 0.82) !important;
+    opacity: 1 !important;
+}
+
+/* Sidebar Footer */
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .mansaba-sidebar-footer,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .mansaba-sidebar-footer,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .mansaba-sidebar-footer,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .mansaba-sidebar-footer,
+.dark-style #layout-menu.mansaba-sidebar .mansaba-sidebar-footer {
+    border-top-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .mansaba-sidebar-footer-link,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .mansaba-sidebar-footer-link,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .mansaba-sidebar-footer-link,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .mansaba-sidebar-footer-link,
+.dark-style #layout-menu.mansaba-sidebar .mansaba-sidebar-footer-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+html[data-skin="mansaba"] #layout-menu.mansaba-sidebar .mansaba-sidebar-footer-link:hover,
+html[data-semidark-menu="true"] #layout-menu.mansaba-sidebar .mansaba-sidebar-footer-link:hover,
+html[data-bs-theme="dark"] #layout-menu.mansaba-sidebar .mansaba-sidebar-footer-link:hover,
+#layout-menu.mansaba-sidebar[data-bs-theme="dark"] .mansaba-sidebar-footer-link:hover,
+.dark-style #layout-menu.mansaba-sidebar .mansaba-sidebar-footer-link:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+}
+
+/* Collapsed State Polish */
+.layout-menu-collapsed:not(.layout-menu-hover) #layout-menu.mansaba-sidebar .mansaba-sidebar-brand {
+    padding: 0 !important;
+    justify-content: center;
+}
+
+.layout-menu-collapsed:not(.layout-menu-hover) #layout-menu.mansaba-sidebar .mansaba-sidebar-footer {
+    display: none;
+}
+
+.layout-menu-collapsed:not(.layout-menu-hover) #layout-menu.mansaba-sidebar .menu-link {
+    justify-content: center;
+    padding: 0.625rem !important;
+}
+
+.layout-menu-collapsed:not(.layout-menu-hover) #layout-menu.mansaba-sidebar .menu-link .menu-icon {
+    margin-inline-end: 0;
+}
+
+.layout-menu-collapsed:not(.layout-menu-hover) #layout-menu.mansaba-sidebar .menu-item.active:not(.open) > .menu-link::before {
+    inset-inline-start: -0.625rem;
+}
+
+
+
+/* ==========================================================================
+   MANSABA Admin Navbar — Flat Modern UI (Zero Drop Shadow, Max Radius 5px)
+   ========================================================================== */
+
+#layout-navbar.mansaba-navbar {
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    border: 1px solid var(--bs-border-color, #e5e7eb) !important;
+    border-radius: 5px !important;
+    min-height: 58px;
+    padding: 0.45rem 1rem !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: var(--bs-paper-bg, #ffffff) !important;
+}
+
+/* Remove floating gap shadow pseudo-element used by Vuexy */
+.layout-navbar-fixed #layout-navbar.mansaba-navbar::before {
+    display: none !important;
+    box-shadow: none !important;
+}
+
+/* Left: Breadcrumb & Title */
+.mansaba-nav-context {
+    gap: 1px;
+}
+
+.mansaba-nav-breadcrumb {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--bs-secondary-color, #6b7280);
+    line-height: 1.2;
+}
+
+.mansaba-nav-crumb-link {
+    color: var(--bs-secondary-color, #6b7280);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.mansaba-nav-crumb-link:hover {
+    color: var(--bs-primary);
+}
+
+.mansaba-nav-crumb-sep {
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
+
+.mansaba-nav-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--bs-heading-color, #111827);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+}
+
+/* Compact Date Badge */
+.mansaba-nav-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 5px;
+    border: 1px solid var(--bs-border-color, #e5e7eb);
+    background-color: rgba(var(--bs-primary-rgb), 0.05);
+    color: var(--bs-heading-color, #1f2937);
+    font-size: 0.78rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.mansaba-nav-date i {
+    font-size: 0.95rem;
+    color: var(--bs-primary);
+}
+
+/* Flat Icon Buttons */
+.mansaba-nav-icon-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0 !important;
+    border-radius: 5px !important;
+    border: 1px solid var(--bs-border-color, #e5e7eb);
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    color: var(--bs-heading-color, #374151) !important;
+    background-color: transparent;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.mansaba-nav-icon-btn:hover {
+    background-color: rgba(var(--bs-primary-rgb), 0.08);
+    border-color: rgba(var(--bs-primary-rgb), 0.25);
+    color: var(--bs-primary) !important;
+}
+
+/* Subtle Vertical Divider */
+.mansaba-nav-divider {
+    width: 1px;
+    height: 24px;
+    background-color: var(--bs-border-color, #e5e7eb);
+    margin: 0 0.15rem;
+    display: inline-block;
+}
+
+/* User Trigger Button */
+.mansaba-nav-user-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.25rem 0.5rem 0.25rem 0.25rem !important;
+    border-radius: 5px !important;
+    border: 1px solid transparent;
+    color: var(--bs-heading-color, #111827);
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mansaba-nav-user-btn:hover,
+.mansaba-nav-user-btn[aria-expanded="true"] {
+    background-color: rgba(var(--bs-emphasis-color-rgb, 15, 23, 42), 0.045);
+    border-color: var(--bs-border-color, #e5e7eb);
+}
+
+.mansaba-nav-avatar {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+}
+
+.mansaba-nav-avatar img {
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 5px !important;
+    border: 1px solid var(--bs-border-color, #e5e7eb);
+    display: block;
+}
+
+.mansaba-nav-avatar.avatar-online::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    background-color: #10b981;
+    border: 2px solid var(--bs-paper-bg, #ffffff);
+}
+
+.mansaba-nav-user-name {
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: var(--bs-heading-color, #111827);
+    max-width: 145px;
+}
+
+.mansaba-nav-user-role {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--bs-secondary-color, #6b7280);
+}
+
+.mansaba-nav-user-caret {
+    font-size: 0.9rem;
+    color: var(--bs-secondary-color, #6b7280);
+}
+
+/* Flat Dropdown Menu (Zero Drop Shadow, Max Radius 5px) */
+.mansaba-nav-dropdown,
+.layout-navbar .navbar-nav .mansaba-nav-dropdown.dropdown-menu,
+.layout-wrapper:not(.layout-horizontal) #layout-navbar.mansaba-navbar .mansaba-nav-dropdown[data-bs-popper] {
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    border: 1px solid var(--bs-border-color, #e5e7eb) !important;
+    border-radius: 5px !important;
+    padding: 0.375rem !important;
+    min-width: 220px;
+    top: calc(100% + 12px) !important;
+    inset-block-start: calc(100% + 12px) !important;
+    margin-top: 0 !important;
+    background-color: var(--bs-paper-bg, #ffffff) !important;
+}
+
+.mansaba-dropdown-head {
+    padding: 0.5rem 0.625rem;
+}
+
+.mansaba-nav-dropdown .dropdown-item {
+    border-radius: 4px !important;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--bs-heading-color, #1f2937);
+    display: flex;
+    align-items: center;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mansaba-nav-dropdown .dropdown-item:hover {
+    background-color: rgba(var(--bs-primary-rgb), 0.08);
+    color: var(--bs-primary);
+}
+
+.mansaba-nav-dropdown .dropdown-item.mansaba-dropdown-logout:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+}
+
+/* Dark Mode Support for Navbar */
+html[data-bs-theme="dark"] #layout-navbar.mansaba-navbar,
+html[data-bs-theme="dark"] .mansaba-nav-dropdown {
+    background-color: var(--bs-paper-bg, #1f2937) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-bs-theme="dark"] .mansaba-nav-icon-btn,
+html[data-bs-theme="dark"] .mansaba-nav-date {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-bs-theme="dark"] .mansaba-nav-divider {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+
+/* ==========================================================================
+   MANSABA Admin Layout Canvas — Soft Background & Navbar Clearance
+   ========================================================================== */
+
+html[data-skin="mansaba"][data-bs-theme="light"] body,
+html[data-skin="mansaba"][data-bs-theme="light"] .layout-wrapper,
+html[data-skin="mansaba"][data-bs-theme="light"] .layout-page,
+html[data-skin="mansaba"][data-bs-theme="light"] .content-wrapper {
+    background-color: #f4f6f5 !important;
+}
+
+
+/* ==========================================================================
+   MANSABA Premium Executive Dashboard — Flat, Zero Shadow, Max Radius 5px
+   ========================================================================== */
+
+.mansaba-dash .mansaba-card {
+    background-color: var(--bs-paper-bg, #ffffff);
+    border: 1px solid var(--bs-border-color, #e3e8e6);
+    border-radius: 5px;
+    box-shadow: none !important;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+}
+
+.mansaba-dash .mansaba-card:hover {
+    border-color: #c8d6cf;
+}
+
+.mansaba-card-head {
+    padding: 1.125rem 1.25rem 0.75rem;
+    border-bottom: 1px solid var(--bs-border-color, #edf1ef);
+}
+
+.mansaba-card-body {
+    padding: 1.125rem 1.25rem;
+}
+
+.mansaba-card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--bs-heading-color, #0f172a);
+    letter-spacing: -0.01em;
+}
+
+/* Executive Hero Banner */
+.mansaba-hero {
+    position: relative;
+    background: linear-gradient(125deg, #14533c 0%, #0e3f2d 65%, #0c3526 100%);
+    border: 1px solid #0f4430;
+    border-radius: 5px;
+    padding: 1.5rem 1.75rem;
+    overflow: hidden;
+    box-shadow: none !important;
+}
+
+.mansaba-hero-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 92% 20%, rgba(110, 231, 183, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 78% 110%, rgba(110, 231, 183, 0.1) 0%, transparent 38%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: auto, auto, 28px 28px, 28px 28px;
+    pointer-events: none;
+}
+
+.mansaba-hero-body {
+    position: relative;
+    z-index: 1;
+}
+
+.mansaba-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ecfdf5;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.mansaba-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #6ee7b7;
+    animation: mansabaPulse 2s infinite;
+}
+
+@keyframes mansabaPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+.mansaba-hero-date {
+    font-size: 0.78rem;
+    color: rgba(220, 245, 232, 0.78);
+    font-weight: 500;
+}
+
+.mansaba-hero-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+}
+
+.mansaba-hero-subtitle {
+    font-size: 0.875rem;
+    color: rgba(236, 253, 245, 0.85);
+}
+
+.mansaba-hero-btn-primary {
+    background-color: #6ee7b7;
+    color: #0b3526;
+    border: 1px solid #6ee7b7;
+    border-radius: 5px;
+    font-size: 0.825rem;
+    font-weight: 600;
+    padding: 0.5rem 0.9rem;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.mansaba-hero-btn-primary:hover {
+    background-color: #a7f3d0;
+    border-color: #a7f3d0;
+    color: #06281c;
+}
+
+.mansaba-hero-btn-ghost {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 5px;
+    font-size: 0.825rem;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease;
+}
+
+.mansaba-hero-btn-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+/* KPI Cards */
+.mansaba-kpi {
+    padding: 1.2rem 1.25rem;
+}
+
+.mansaba-kpi-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--bs-secondary-color, #64748b);
+    margin-bottom: 0.35rem;
+}
+
+.mansaba-kpi-value {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--bs-heading-color, #0f172a);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+}
+
+.mansaba-kpi-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.mansaba-mini-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+}
+
+.mansaba-icon-emerald { background: rgba(20, 83, 60, 0.1); color: #14533c; }
+.mansaba-icon-teal { background: rgba(15, 118, 110, 0.1); color: #0f766e; }
+.mansaba-icon-amber { background: rgba(217, 119, 6, 0.12); color: #b45309; }
+.mansaba-icon-sky { background: rgba(2, 132, 199, 0.1); color: #0369a1; }
+
+.mansaba-kpi-foot {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--bs-border-color, #edf1ef);
+}
+
+.mansaba-kpi-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #14533c;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.mansaba-kpi-link:hover {
+    color: #0e3f2d;
+    text-decoration: underline;
+}
+
+.mansaba-trend-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.2rem 0.45rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.mansaba-trend-badge.is-up { background: rgba(16, 185, 129, 0.12); color: #047857; }
+.mansaba-trend-badge.is-down { background: rgba(239, 68, 68, 0.12); color: #b91c1c; }
+
+/* Text helpers */
+.mansaba-muted-sm { font-size: 0.8rem; color: var(--bs-secondary-color, #64748b); }
+.mansaba-muted-xs { font-size: 0.73rem; color: var(--bs-secondary-color, #64748b); }
+.mansaba-text-sm { font-size: 0.84rem; color: var(--bs-body-color, #334155); }
+.mansaba-text-strong { color: var(--bs-heading-color, #0f172a); }
+
+/* Chips & Badges (max 5px radius) */
+.mansaba-stat-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: rgba(20, 83, 60, 0.08);
+    color: #14533c;
+    border: 1px solid rgba(20, 83, 60, 0.14);
+}
+
+.mansaba-device-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.76rem;
+    background: #f4f6f5;
+    border: 1px solid var(--bs-border-color, #e3e8e6);
+    color: var(--bs-heading-color, #1e293b);
+}
+
+.mansaba-cat-chip {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.73rem;
+    font-weight: 500;
+    background: #f4f6f5;
+    color: #334155;
+    border: 1px solid #e3e8e6;
+}
+
+.mansaba-status-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+.mansaba-status-chip.is-published { background: rgba(16, 185, 129, 0.12); color: #047857; }
+.mansaba-status-chip.is-draft { background: rgba(217, 119, 6, 0.12); color: #b45309; }
+
+.mansaba-pct-tag {
+    display: inline-block;
+    padding: 0.12rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.mansaba-pct-tag.is-success { background: rgba(16, 185, 129, 0.12); color: #047857; }
+.mansaba-pct-tag.is-warning { background: rgba(217, 119, 6, 0.12); color: #b45309; }
+
+/* Flat Buttons */
+.mansaba-btn-outline-sm {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.65rem;
+    border-radius: 5px;
+    border: 1px solid var(--bs-border-color, #d5ddda);
+    background: transparent;
+    color: var(--bs-heading-color, #1e293b);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.mansaba-btn-outline-sm:hover {
+    background-color: rgba(20, 83, 60, 0.08);
+    border-color: rgba(20, 83, 60, 0.3);
+    color: #14533c;
+}
+
+.mansaba-btn-primary-sm,
+a.mansaba-btn-primary-sm {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.34rem 0.78rem;
+    border-radius: 5px;
+    border: 1px solid #14533c;
+    background: #14533c;
+    color: #ffffff !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mansaba-btn-primary-sm i,
+a.mansaba-btn-primary-sm i {
+    color: #ffffff !important;
+}
+
+.mansaba-btn-primary-sm:hover,
+a.mansaba-btn-primary-sm:hover {
+    background: #0e3f2d;
+    border-color: #0e3f2d;
+    color: #ffffff !important;
+}
+
+/* Weekly Breakdown Grid */
+.mansaba-breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    border-top: 1px solid var(--bs-border-color, #edf1ef);
+}
+
+@media (max-width: 575.98px) {
+    .mansaba-breakdown-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mansaba-breakdown-item {
+    background: #f8faf9;
+    border: 1px solid var(--bs-border-color, #e8eeeb);
+    border-radius: 5px;
+    padding: 0.75rem 0.9rem;
+}
+
+.mansaba-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+.mansaba-progress {
+    width: 100%;
+    height: 5px;
+    border-radius: 3px;
+    background: #e6efea;
+    overflow: hidden;
+}
+
+.mansaba-progress > span {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+}
+
+/* Ratio List & Mini Stats */
+.mansaba-ratio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    border-top: 1px solid var(--bs-border-color, #edf1ef);
+}
+
+.mansaba-ratio-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.15rem 0;
+}
+
+.mansaba-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+}
+
+.mansaba-mini-stat {
+    background: #f8faf9;
+    border: 1px solid var(--bs-border-color, #e8eeeb);
+    border-radius: 5px;
+    padding: 0.7rem 0.85rem;
+}
+
+.mansaba-mini-val {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--bs-heading-color, #0f172a);
+    line-height: 1.25;
+}
+
+.mansaba-sep {
+    height: 1px;
+    background-color: var(--bs-border-color, #edf1ef);
+}
+
+/* Activity List */
+.mansaba-activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.mansaba-activity-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--bs-border-color, #edf1ef);
+    min-width: 0;
+}
+
+.mansaba-activity-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.mansaba-activity-content {
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.mansaba-activity-title {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Flat Executive Table */
+.mansaba-table thead th {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color, #64748b);
+    background-color: #f8faf9;
+    border-bottom: 1px solid var(--bs-border-color, #e3e8e6);
+    padding: 0.75rem 1.25rem;
+}
+
+.mansaba-table tbody td {
+    padding: 0.8rem 1.25rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--bs-border-color, #edf1ef);
+}
+
+.mansaba-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.mansaba-table tbody tr:hover {
+    background-color: #f8faf9;
+}
+
+/* Dark Mode Polish for Dashboard */
+html[data-bs-theme="dark"] .mansaba-dash .mansaba-card {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-bs-theme="dark"] .mansaba-breakdown-item,
+html[data-bs-theme="dark"] .mansaba-mini-stat,
+html[data-bs-theme="dark"] .mansaba-device-chip,
+html[data-bs-theme="dark"] .mansaba-cat-chip,
+html[data-bs-theme="dark"] .mansaba-table thead th {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-bs-theme="dark"] .mansaba-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+html[data-bs-theme="dark"] .mansaba-kpi-link {
+    color: #6ee7b7;
+}
+
+
+/* ==========================================================================
+   MANSABA Admin Footer — Flat Modern UI (Zero Drop Shadow, Max Radius 5px)
+   ========================================================================== */
+
+.mansaba-footer-wrap {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding-top: 0.5rem;
+    padding-bottom: 1rem;
+}
+
+.mansaba-footer {
+    background-color: var(--bs-paper-bg, #ffffff);
+    border: 1px solid var(--bs-border-color, #e3e8e6);
+    border-radius: 5px;
+    padding: 0.75rem 1.25rem;
+    box-shadow: none !important;
+    font-size: 0.8rem;
+}
+
+.mansaba-footer-brand {
+    display: inline-block;
+    padding: 0.14rem 0.45rem;
+    border-radius: 4px;
+    background-color: rgba(20, 83, 60, 0.1);
+    color: #14533c;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.mansaba-footer-copy,
+.mansaba-footer-credit {
+    color: var(--bs-secondary-color, #64748b);
+    font-weight: 500;
+}
+
+.mansaba-footer-dot {
+    color: var(--bs-border-color, #cbd5e1);
+    font-weight: 700;
+}
+
+.mansaba-footer-link {
+    color: var(--bs-body-color, #334155);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+.mansaba-footer-link:hover {
+    color: #14533c;
+    text-decoration: underline;
+}
+
+html[data-bs-theme="dark"] .mansaba-footer {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-bs-theme="dark"] .mansaba-footer-brand {
+    background-color: rgba(110, 231, 183, 0.14);
+    color: #6ee7b7;
+}
+
+html[data-bs-theme="dark"] .mansaba-footer-link:hover {
+    color: #6ee7b7;
+}
+
+
+/* ==========================================================================
+   MANSABA Manajemen Konten — Flat CRUD, Form & Table System
+   (Zero Drop Shadow, Hairline Border, Max Border Radius 5px)
+   ========================================================================== */
+
+/* Page Header Banner */
+.mansaba-page-head {
+    background-color: var(--bs-paper-bg, #ffffff);
+    border: 1px solid var(--bs-border-color, #e3e8e6);
+    border-radius: 5px;
+    padding: 1.05rem 1.25rem;
+    box-shadow: none !important;
+    margin-bottom: 1.15rem;
+}
+
+.mansaba-page-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.mansaba-page-title {
+    font-size: 1.075rem;
+    font-weight: 700;
+    color: var(--bs-heading-color, #0f172a);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+}
+
+.mansaba-page-subtitle {
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color, #64748b);
+    margin: 0;
+}
+
+/* Flat Buttons (Primary / Secondary / Icon Actions) */
+.mansaba-btn-primary,
+a.mansaba-btn-primary,
+button.mansaba-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 5px !important;
+    border: 1px solid #14533c !important;
+    background-color: #14533c !important;
+    color: #ffffff !important;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+}
+
+.mansaba-btn-primary i,
+a.mansaba-btn-primary i,
+button.mansaba-btn-primary i {
+    color: #ffffff !important;
+}
+
+.mansaba-btn-primary:hover,
+a.mansaba-btn-primary:hover,
+button.mansaba-btn-primary:hover {
+    background-color: #0e3f2d !important;
+    border-color: #0e3f2d !important;
+    color: #ffffff !important;
+}
+
+.mansaba-btn-outline,
+a.mansaba-btn-outline,
+button.mansaba-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 5px !important;
+    border: 1px solid var(--bs-border-color, #d5ddda) !important;
+    background-color: transparent !important;
+    color: var(--bs-heading-color, #1e293b) !important;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+
+.mansaba-btn-outline:hover,
+a.mansaba-btn-outline:hover,
+button.mansaba-btn-outline:hover {
+    background-color: rgba(20, 83, 60, 0.07) !important;
+    border-color: rgba(20, 83, 60, 0.3) !important;
+    color: #14533c !important;
+}
+
+/* Flat Action Icon Buttons in Table */
+.mansaba-action-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0 !important;
+    border-radius: 5px !important;
+    border: 1px solid var(--bs-border-color, #e3e8e6);
+    background-color: transparent;
+    color: var(--bs-secondary-color, #475569) !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    text-decoration: none;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.mansaba-action-btn:hover {
+    background-color: rgba(20, 83, 60, 0.08);
+    border-color: rgba(20, 83, 60, 0.3);
+    color: #14533c !important;
+}
+
+.mansaba-action-btn.is-view:hover {
+    background-color: rgba(2, 132, 199, 0.1);
+    border-color: rgba(2, 132, 199, 0.3);
+    color: #0369a1 !important;
+}
+
+.mansaba-action-btn.is-danger:hover {
+    background-color: rgba(220, 38, 38, 0.1);
+    border-color: rgba(220, 38, 38, 0.3);
+    color: #dc2626 !important;
+}
+
+/* Flat Panel Card */
+.mansaba-panel {
+    background-color: var(--bs-paper-bg, #ffffff);
+    border: 1px solid var(--bs-border-color, #e3e8e6);
+    border-radius: 5px;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+.mansaba-panel-head {
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid var(--bs-border-color, #edf1ef);
+}
+
+.mansaba-panel-body {
+    padding: 1.25rem;
+}
+
+.mansaba-panel-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--bs-heading-color, #0f172a);
+    margin: 0;
+}
+
+.mansaba-panel-foot {
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--bs-border-color, #edf1ef);
+    background-color: #f8faf9;
+}
+
+/* Quick Search Input in Toolbar */
+.mansaba-search-wrap {
+    position: relative;
+    min-width: 220px;
+    max-width: 300px;
+    width: 100%;
+}
+
+.mansaba-search-wrap i {
+    position: absolute;
+    left: 0.65rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--bs-secondary-color, #64748b);
+    font-size: 0.95rem;
+    pointer-events: none;
+}
+
+.mansaba-search-input {
+    width: 100%;
+    padding: 0.42rem 0.75rem 0.42rem 2.1rem;
+    font-size: 0.82rem;
+    border: 1px solid var(--bs-border-color, #d5ddda);
+    border-radius: 5px;
+    background-color: var(--bs-paper-bg, #ffffff);
+    color: var(--bs-heading-color, #0f172a);
+    box-shadow: none !important;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.mansaba-search-input:focus {
+    border-color: #14533c;
+}
+
+/* Flat Alerts */
+.mansaba-alert {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+    border-radius: 5px !important;
+    font-size: 0.84rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    box-shadow: none !important;
+}
+
+.mansaba-alert.is-success {
+    background-color: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    color: #065f46;
+}
+
+.mansaba-alert.is-danger {
+    background-color: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    color: #991b1b;
+}
+
+.mansaba-alert .btn-close {
+    margin-left: auto;
+    padding: 0.35rem;
+    font-size: 0.7rem;
+}
+
+/* Flat Status & Category Badges (max 4px radius) */
+.mansaba-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.22rem 0.52rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.mansaba-badge.is-emerald { background: rgba(20, 83, 60, 0.1); color: #14533c; }
+.mansaba-badge.is-success { background: rgba(16, 185, 129, 0.12); color: #047857; }
+.mansaba-badge.is-info { background: rgba(2, 132, 199, 0.1); color: #0369a1; }
+.mansaba-badge.is-warning { background: rgba(217, 119, 6, 0.12); color: #b45309; }
+.mansaba-badge.is-danger { background: rgba(220, 38, 38, 0.1); color: #b91c1c; }
+.mansaba-badge.is-neutral { background: #f1f5f3; color: #475569; border: 1px solid #e3e8e6; }
+
+/* Thumbnails */
+.mansaba-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+    object-fit: cover;
+    border: 1px solid var(--bs-border-color, #e3e8e6);
+    flex-shrink: 0;
+}
+
+.mansaba-thumb-placeholder {
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+    background: #f1f5f3;
+    border: 1px solid var(--bs-border-color, #e3e8e6);
+    color: var(--bs-secondary-color, #64748b);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Empty State */
+.mansaba-empty {
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.mansaba-empty-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 5px;
+    margin: 0 auto 0.9rem;
+    background: #f1f5f3;
+    border: 1px solid var(--bs-border-color, #e3e8e6);
+    color: var(--bs-secondary-color, #64748b);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Form Controls — Flat, Crisp, Max Radius 5px */
+.mansaba-form .form-label {
+    font-size: 0.815rem;
+    font-weight: 600;
+    color: var(--bs-heading-color, #1e293b);
+    margin-bottom: 0.4rem;
+}
+
+.mansaba-form .form-control,
+.mansaba-form .form-select,
+.mansaba-form .input-group-text {
+    border-radius: 5px !important;
+    border-color: var(--bs-border-color, #d5ddda);
+    box-shadow: none !important;
+    font-size: 0.875rem;
+}
+
+.mansaba-form .form-control:focus,
+.mansaba-form .form-select:focus {
+    border-color: #14533c !important;
+    box-shadow: 0 0 0 2px rgba(20, 83, 60, 0.12) !important;
+}
+
+.mansaba-form .form-text {
+    font-size: 0.74rem;
+    color: var(--bs-secondary-color, #64748b);
+}
+
+.mansaba-form .form-check-input {
+    border-radius: 4px;
+    box-shadow: none !important;
+}
+
+.mansaba-form .form-check-input:checked {
+    background-color: #14533c;
+    border-color: #14533c;
+}
+
+.mansaba-form .form-switch .form-check-input {
+    border-radius: 5px !important;
+}
+
+/* Image Preview Box */
+.mansaba-preview-box {
+    border: 1px dashed var(--bs-border-color, #cbd5d1);
+    border-radius: 5px;
+    padding: 0.65rem;
+    background-color: #f8faf9;
+    text-align: center;
+}
+
+.mansaba-preview-box img {
+    max-width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid var(--bs-border-color, #e3e8e6);
+}
+
+/* Sticky Flat Action Bar */
+.mansaba-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    padding: 0.9rem 1.25rem;
+    background-color: var(--bs-paper-bg, #ffffff);
+    border: 1px solid var(--bs-border-color, #e3e8e6);
+    border-radius: 5px;
+    box-shadow: none !important;
+}
+
+/* Pagination Polish (Flat, Max 5px) */
+.mansaba-panel-foot .pagination {
+    margin-bottom: 0;
+    gap: 4px;
+}
+
+.mansaba-panel-foot .page-link {
+    border-radius: 5px !important;
+    box-shadow: none !important;
+    border: 1px solid var(--bs-border-color, #d5ddda);
+    color: var(--bs-heading-color, #334155);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.35rem 0.65rem;
+}
+
+.mansaba-panel-foot .page-item.active .page-link {
+    background-color: #14533c !important;
+    border-color: #14533c !important;
+    color: #ffffff !important;
+}
+
+/* Dark Mode for CRUD System */
+html[data-bs-theme="dark"] .mansaba-page-head,
+html[data-bs-theme="dark"] .mansaba-panel,
+html[data-bs-theme="dark"] .mansaba-form-actions {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-bs-theme="dark"] .mansaba-panel-foot,
+html[data-bs-theme="dark"] .mansaba-preview-box,
+html[data-bs-theme="dark"] .mansaba-thumb-placeholder,
+html[data-bs-theme="dark"] .mansaba-empty-icon,
+html[data-bs-theme="dark"] .mansaba-badge.is-neutral {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-bs-theme="dark"] .mansaba-alert.is-success {
+    color: #6ee7b7;
+}
+
+html[data-bs-theme="dark"] .mansaba-alert.is-danger {
+    color: #fca5a5;
+}
+
+
+/* ==========================================================================
+   MANSABA Global Flat Surface Polish (Daftar Ulang & All Admin Cards/Inputs)
+   Ensures zero drop shadow & max border-radius 5px across admin content area
+   ========================================================================== */
+
+html[data-skin="mansaba"] .content-wrapper .card {
+    box-shadow: none !important;
+    -webkit-box-shadow: none !important;
+    border: 1px solid var(--bs-border-color, #e3e8e6);
+    border-radius: 5px !important;
+}
+
+html[data-skin="mansaba"] .content-wrapper .card .card-header {
+    border-top-left-radius: 5px !important;
+    border-top-right-radius: 5px !important;
+}
+
+html[data-skin="mansaba"] .content-wrapper .btn,
+html[data-skin="mansaba"] .content-wrapper .form-control,
+html[data-skin="mansaba"] .content-wrapper .form-select,
+html[data-skin="mansaba"] .content-wrapper .input-group-text,
+html[data-skin="mansaba"] .content-wrapper .alert,
+html[data-skin="mansaba"] .content-wrapper .modal-content,
+html[data-skin="mansaba"] .content-wrapper .nav-pills .nav-link,
+html[data-skin="mansaba"] .content-wrapper .dropdown-menu,
+html[data-skin="mansaba"] .content-wrapper .progress,
+html[data-skin="mansaba"] .content-wrapper .avatar-initial {
+    border-radius: 5px !important;
+    box-shadow: none !important;
+}
+
+html[data-skin="mansaba"] .content-wrapper .badge:not(.rounded-pill) {
+    border-radius: 4px !important;
+}
+
+html[data-skin="mansaba"] .content-wrapper .progress-bar {
+    border-radius: 4px !important;
+}
+
+html[data-skin="mansaba"] .content-wrapper .btn-primary {
+    background-color: #14533c !important;
+    border-color: #14533c !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+html[data-skin="mansaba"] .content-wrapper .btn-primary:hover {
+    background-color: #0e3f2d !important;
+    border-color: #0e3f2d !important;
+}

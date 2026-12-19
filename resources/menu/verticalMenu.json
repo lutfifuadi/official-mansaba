@@ -1,7 +1,7 @@
 {
   "menu": [
     {
-      "url": "/admin/dashboard",
+      "url": "/admin/dasbor",
       "name": "Dashboard",
       "icon": "menu-icon icon-base ti tabler-dashboard",
       "slug": "admin.dashboard"
@@ -10,31 +10,31 @@
       "menuHeader": "Manajemen Konten"
     },
     {
-      "url": "/admin/news",
+      "url": "/admin/berita",
       "name": "Berita",
       "icon": "menu-icon icon-base ti tabler-news",
       "slug": "admin.news"
     },
     {
-      "url": "/admin/galleries",
+      "url": "/admin/galeri",
       "name": "Galeri",
       "icon": "menu-icon icon-base ti tabler-photo",
       "slug": "admin.galleries"
     },
     {
-      "url": "/admin/achievements",
+      "url": "/admin/prestasi",
       "name": "Prestasi",
       "icon": "menu-icon icon-base ti tabler-trophy",
       "slug": "admin.achievements"
     },
     {
-      "url": "/admin/extracurriculars",
+      "url": "/admin/ekstrakurikuler",
       "name": "Ekstrakurikuler",
       "icon": "menu-icon icon-base ti tabler-users-group",
       "slug": "admin.extracurriculars"
     },
     {
-      "url": "/admin/announcements",
+      "url": "/admin/pengumuman",
       "name": "Pengumuman",
       "icon": "menu-icon icon-base ti tabler-speakerphone",
       "slug": "admin.announcements"
@@ -52,19 +52,19 @@
       "menuHeader": "Konfigurasi"
     },
     {
-      "url": "/admin/menus",
+      "url": "/admin/menu",
       "name": "Menu Navigasi",
       "icon": "menu-icon icon-base ti tabler-menu-2",
       "slug": "admin.menus"
     },
     {
-      "url": "/admin/settings",
+      "url": "/admin/pengaturan",
       "name": "Pengaturan Aplikasi",
       "icon": "menu-icon icon-base ti tabler-settings",
       "slug": "admin.settings"
     },
     {
-      "url": "/admin/users",
+      "url": "/admin/pengguna",
       "name": "Manajemen Pengguna",
       "icon": "menu-icon icon-base ti tabler-users",
       "slug": "admin.users"
@@ -73,7 +73,7 @@
       "menuHeader": "Akun"
     },
     {
-      "url": "/admin/profile",
+      "url": "/admin/profil",
       "name": "Profil Saya",
       "icon": "menu-icon icon-base ti tabler-user",
       "slug": "admin.profile"

@@ -7,13 +7,13 @@ $navbarDetached = $navbarDetached ?? '';
 
 <!-- Navbar -->
 @if (isset($navbarDetached) && $navbarDetached == 'navbar-detached')
-<nav class="layout-navbar {{ $containerNav }} navbar navbar-expand-xl {{ $navbarDetached }} align-items-center bg-navbar-theme"
+<nav class="layout-navbar {{ $containerNav }} navbar navbar-expand-xl {{ $navbarDetached }} align-items-center bg-navbar-theme mansaba-navbar"
   id="layout-navbar">
   @include('layouts/sections/navbar/navbar-partial')
 </nav>
 @else
-<nav class="layout-navbar navbar navbar-expand-xl align-items-center bg-navbar-theme" id="layout-navbar">
-  <div class="{{ $containerNav }}">@include('layouts/sections/navbar/navbar-partial')</div>
+<nav class="layout-navbar navbar navbar-expand-xl align-items-center bg-navbar-theme mansaba-navbar" id="layout-navbar">
+  <div class="{{ $containerNav }} d-flex align-items-center w-100">@include('layouts/sections/navbar/navbar-partial')</div>
 </nav>
 @endif
 <!-- / Navbar -->

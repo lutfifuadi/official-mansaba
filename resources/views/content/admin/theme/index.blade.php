@@ -18,18 +18,14 @@
   @endif
 
   {{-- Header --}}
-  <div class="card mb-4">
-    <div class="card-header d-flex justify-content-between align-items-center">
-      <div class="d-flex align-items-center">
-        <div class="avatar avatar-sm me-3">
-          <span class="avatar-initial rounded bg-label-primary">
-            <i class="icon-base ti tabler-palette"></i>
-          </span>
-        </div>
-        <div>
-          <h5 class="card-title mb-0">Pengaturan Tema</h5>
-          <small class="text-muted">Sesuaikan tampilan dan nuansa website MAN 1 Kebumen</small>
-        </div>
+  <div class="mansaba-page-head d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="d-flex align-items-center gap-3">
+      <div class="mansaba-page-icon mansaba-icon-emerald">
+        <i class="icon-base ti tabler-palette"></i>
+      </div>
+      <div>
+        <h5 class="mansaba-page-title mb-0">Tema &amp; Tampilan</h5>
+        <p class="mansaba-page-subtitle">Sesuaikan tampilan dan nuansa portal MAN 1 Kota Bandung</p>
       </div>
     </div>
   </div>
@@ -127,7 +123,7 @@
               @foreach([
                 ['value' => 'default', 'label' => 'Default', 'desc' => 'Tampilan standar dengan bayangan dan border penuh'],
                 ['value' => 'bordered', 'label' => 'Bordered', 'desc' => 'Gaya dengan border di seluruh komponen, tanpa bayangan'],
-                ['value' => 'mansaba', 'label' => 'Mansaba', 'desc' => 'Khas MAN 1 Kebumen — hijau, emas, krem'],
+                ['value' => 'mansaba', 'label' => 'Mansaba', 'desc' => 'Khas MAN 1 Kota Bandung — hijau, emas, krem'],
               ] as $opt)
                 <div class="form-check skin-radio-card mb-2">
                   <input class="form-check-input visually-hidden"
@@ -226,7 +222,7 @@
                   <div class="bg-white bg-opacity-25 rounded" style="width: 32px; height: 32px;"></div>
                   <div>
                     <div class="small fw-bold" :style="{ color: isSemiDark ? '#fff' : '#000' }">MAN 1</div>
-                    <div class="small" :style="{ color: isSemiDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.5)' }">Kebumen</div>
+                    <div class="small" :style="{ color: isSemiDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.5)' }">Kota Bandung</div>
                   </div>
                 </div>
                 <nav class="d-flex flex-column gap-2">
@@ -282,7 +278,7 @@
                     <span class="badge ms-auto" :style="{ backgroundColor: primaryColor }">Baru</span>
                   </div>
                   <p class="small text-muted mb-0">
-                    MAN 1 Kebumen meraih prestasi membanggakan dalam kompetisi sains tingkat provinsi...
+                    MAN 1 Kota Bandung meraih prestasi membanggakan dalam kompetisi sains tingkat provinsi...
                   </p>
                   <div class="mt-2">
                     <span class="small fw-medium" :style="{ color: primaryColor, cursor: 'pointer' }">Baca selengkapnya →</span>

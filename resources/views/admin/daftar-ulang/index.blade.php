@@ -8,24 +8,36 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <!-- Header Page / Judul Halaman -->
-<div class="d-flex justify-content-between align-items-md-center flex-column flex-md-row mb-5 gap-4">
-  <div>
-    <h4 class="mb-1">Verifikasi Dokumen Daftar Ulang</h4>
-    <p class="text-muted mb-0" id="periode-aktif-text">
-      @if($kelas === 'XI' && $periodeXI)
-        Periode Aktif: {{ $periodeXI->tanggal_buka->format('d M Y') }} s/d {{ $periodeXI->tanggal_tutup->format('d M Y') }}
-      @elseif($kelas === 'XII' && $periodeXII)
-        Periode Aktif: {{ $periodeXII->tanggal_buka->format('d M Y') }} s/d {{ $periodeXII->tanggal_tutup->format('d M Y') }}
-      @else
-        Periode Aktif: Tidak Ada Periode Aktif
-      @endif
-    </p>
+<div class="mansaba-page-head d-flex justify-content-between align-items-md-center flex-column flex-md-row gap-3">
+  <div class="d-flex align-items-center gap-3">
+    <div class="mansaba-page-icon mansaba-icon-emerald">
+      <i class="icon-base ti tabler-checklist"></i>
+    </div>
+    <div>
+      <h5 class="mansaba-page-title mb-0">Verifikasi Dokumen Daftar Ulang</h5>
+      <p class="mansaba-page-subtitle mb-0" id="periode-aktif-text">
+        @if($kelas === 'X' && $periodeX)
+          Periode Aktif: {{ $periodeX->tanggal_buka->format('d M Y') }} s/d {{ $periodeX->tanggal_tutup->format('d M Y') }}
+        @elseif($kelas === 'XI' && $periodeXI)
+          Periode Aktif: {{ $periodeXI->tanggal_buka->format('d M Y') }} s/d {{ $periodeXI->tanggal_tutup->format('d M Y') }}
+        @elseif($kelas === 'XII' && $periodeXII)
+          Periode Aktif: {{ $periodeXII->tanggal_buka->format('d M Y') }} s/d {{ $periodeXII->tanggal_tutup->format('d M Y') }}
+        @else
+          Periode Aktif: Tidak Ada Periode Aktif
+        @endif
+      </p>
+    </div>
   </div>
-  @if(auth()->user() && in_array(auth()->user()->role, ['super_admin', 'admin', 'operator']))
-    <button type="button" class="btn btn-label-danger" id="btn-reset-data">
-      <i class="icon-base ti tabler-trash me-1"></i> Reset Data
-    </button>
-  @endif
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{{ route('admin.daftar-ulang.dashboard') }}" class="mansaba-btn-outline">
+      <i class="icon-base ti tabler-chart-bar"></i> Ringkasan
+    </a>
+    @if(auth()->user() && in_array(auth()->user()->role, ['super_admin', 'admin', 'operator']))
+      <button type="button" class="btn btn-label-danger" id="btn-reset-data" style="border-radius:5px; box-shadow:none;">
+        <i class="icon-base ti tabler-trash me-1"></i> Atur Ulang Data
+      </button>
+    @endif
+  </div>
 </div>
 
 <div class="row g-5 mb-4">
@@ -528,7 +540,7 @@ document.addEventListener('DOMContentLoaded', function() {
       updateRowVisual(row, raport, kk, akte, ijazah, 'Mengupdate...', '-');
 
       // Kirim request ke server via Fetch API
-      fetch(`/admin/daftar-ulang/${siswaId}/checklist`, {
+      fetch(`/admin/daftar-ulang/${siswaId}/daftar-periksa`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

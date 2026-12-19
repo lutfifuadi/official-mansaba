@@ -1,7 +1,7 @@
 {
   "menu": [
     {
-      "url": "/admin/dashboard",
+      "url": "/admin/dasbor",
       "name": "Dashboard",
       "icon": "menu-icon icon-base ti tabler-dashboard",
       "slug": "admin.dashboard"
@@ -10,13 +10,13 @@
       "menuHeader": "Manajemen Konten"
     },
     {
-      "url": "/admin/news",
+      "url": "/admin/berita",
       "name": "Berita",
       "icon": "menu-icon icon-base ti tabler-news",
       "slug": "admin.news"
     },
     {
-      "url": "/admin/achievements",
+      "url": "/admin/prestasi",
       "name": "Prestasi",
       "icon": "menu-icon icon-base ti tabler-trophy",
       "slug": "admin.achievements"
@@ -25,7 +25,7 @@
       "menuHeader": "Akun"
     },
     {
-      "url": "/admin/profile",
+      "url": "/admin/profil",
       "name": "Profil Saya",
       "icon": "menu-icon icon-base ti tabler-user",
       "slug": "admin.profile"

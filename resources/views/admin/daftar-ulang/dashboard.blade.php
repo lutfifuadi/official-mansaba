@@ -15,6 +15,27 @@
 @endsection
 
 @section('content')
+<!-- Page Header -->
+<div class="mansaba-page-head d-flex flex-wrap align-items-center justify-content-between gap-3">
+  <div class="d-flex align-items-center gap-3">
+    <div class="mansaba-page-icon mansaba-icon-emerald">
+      <i class="icon-base ti tabler-user-check"></i>
+    </div>
+    <div>
+      <h5 class="mansaba-page-title mb-0">Ringkasan Daftar Ulang</h5>
+      <p class="mansaba-page-subtitle">Pemantauan progres verifikasi berkas siswa kelas X, XI, dan XII</p>
+    </div>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{{ route('admin.daftar-ulang-siswa.index') }}" class="mansaba-btn-outline">
+      <i class="icon-base ti tabler-users"></i> Data Siswa
+    </a>
+    <a href="{{ route('admin.daftar-ulang.index') }}" class="mansaba-btn-primary">
+      <i class="icon-base ti tabler-checklist"></i> Verifikasi
+    </a>
+  </div>
+</div>
+
 <!-- Row 1: Global Stats Cards -->
 <div class="row g-5 mb-5">
   <div class="col-sm-6 col-xl-3">
@@ -1017,7 +1038,7 @@ function startFallbackPolling() {
             // Jika Echo sudah konek, tidak perlu polling
             return;
         }
-        fetch('/admin/daftar-ulang/stats', {
+        fetch('/admin/daftar-ulang/statistik', {
             method: 'GET',
             headers: {
                 'X-Requested-With': 'XMLHttpRequest',
@@ -1067,7 +1088,7 @@ window.addEventListener('load', function() {
 
                 if (payload.siswa_id === null) {
                     // Reset global — muat ulang semua stats
-                    fetch('/admin/daftar-ulang/stats', {
+                    fetch('/admin/daftar-ulang/statistik', {
                         method: 'GET',
                         headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
                     })

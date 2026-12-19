@@ -1,7 +1,7 @@
 {
   "menu": [
     {
-      "url": "/admin/dashboard",
+      "url": "/admin/dasbor",
       "name": "Dashboard",
       "icon": "menu-icon icon-base ti tabler-dashboard",
       "slug": "admin.dashboard"
@@ -10,19 +10,19 @@
       "menuHeader": "Manajemen Konten"
     },
     {
-      "url": "/admin/news",
+      "url": "/admin/berita",
       "name": "Berita",
       "icon": "menu-icon icon-base ti tabler-news",
       "slug": "admin.news"
     },
     {
-      "url": "/admin/announcements",
+      "url": "/admin/pengumuman",
       "name": "Pengumuman",
       "icon": "menu-icon icon-base ti tabler-speakerphone",
       "slug": "admin.announcements"
     },
     {
-      "url": "/admin/services",
+      "url": "/admin/layanan",
       "name": "Layanan",
       "icon": "menu-icon icon-base ti tabler-apps",
       "slug": "admin.services"
@@ -36,7 +36,7 @@
       "slug": "daftar-ulang",
       "submenu": [
         {
-          "url": "/admin/daftar-ulang/dashboard",
+          "url": "/admin/daftar-ulang/dasbor",
           "name": "Ringkasan",
           "slug": "daftar-ulang.dashboard"
         },
@@ -46,7 +46,7 @@
           "slug": "daftar-ulang.index"
         },
         {
-          "url": "/admin/daftar-ulang-siswa",
+          "url": "/admin/daftar-ulang/siswa",
           "name": "Data Siswa",
           "slug": "daftar-ulang-siswa.index"
         },
@@ -70,7 +70,7 @@
       "menuHeader": "Akun"
     },
     {
-      "url": "/admin/profile",
+      "url": "/admin/profil",
       "name": "Profil Saya",
       "icon": "menu-icon icon-base ti tabler-user",
       "slug": "admin.profile"

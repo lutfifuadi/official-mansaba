@@ -188,6 +188,7 @@ class DaftarUlangController extends Controller
   
         return view('admin.daftar-ulang.index', compact(
             'siswas', 
+            'periodeX',
             'periodeXI', 
             'periodeXII', 
             'kelas', 

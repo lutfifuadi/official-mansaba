@@ -27,7 +27,7 @@
 
   // ─────────────────────────────────────────────────────────────
   // OVERRIDE THEME SETTINGS FROM DATABASE (prioritas tertinggi)
-  // Database settings (diset via halaman /admin/theme) akan
+  // Database settings (diset via halaman /admin/tema) akan
   // meng-override cookie dan config default.
   // ─────────────────────────────────────────────────────────────
   if ($isAdminLayout) {

@@ -14,7 +14,7 @@ return [
 
     'lowercase_usernames' => true,
 
-    'home' => '/admin/dashboard',
+    'home' => '/admin/dasbor',
 
     'prefix' => '',
 

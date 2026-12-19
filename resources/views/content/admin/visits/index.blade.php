@@ -19,27 +19,28 @@ $configData = Helper::appClasses();
 $periods = ['today' => 'Hari Ini', '7days' => '7 Hari', '30days' => '30 Hari', '90days' => '90 Hari', '1year' => '1 Tahun'];
 @endphp
 
-<div class="row g-6 mb-6">
-  <div class="col-12">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-      <div>
-        <h4 class="mb-1">Statistik Kunjungan Website</h4>
-        <p class="text-muted mb-0">Pantau traffic pengunjung website MAN 1 Kota Bandung</p>
-      </div>
-      <div class="d-flex gap-2 align-items-center">
-        <div class="btn-group">
-          @foreach($periods as $key => $label)
-            <a href="{{ request()->fullUrlWithQuery(['period' => $key]) }}"
-               class="btn btn-sm {{ $period === $key ? 'btn-primary' : 'btn-outline-primary' }}">
-              {{ $label }}
-            </a>
-          @endforeach
-        </div>
-        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#resetModal">
-          <i class="icon-base ti tabler-trash me-1"></i> Reset Data
-        </button>
-      </div>
+<div class="mansaba-page-head d-flex flex-wrap justify-content-between align-items-center gap-3">
+  <div class="d-flex align-items-center gap-3">
+    <div class="mansaba-page-icon mansaba-icon-sky">
+      <i class="icon-base ti tabler-chart-line"></i>
     </div>
+    <div>
+      <h5 class="mansaba-page-title mb-0">Statistik Kunjungan Website</h5>
+      <p class="mansaba-page-subtitle">Pantau trafik pengunjung website MAN 1 Kota Bandung</p>
+    </div>
+  </div>
+  <div class="d-flex flex-wrap gap-2 align-items-center">
+    <div class="d-flex flex-wrap gap-1">
+      @foreach($periods as $key => $label)
+        <a href="{{ request()->fullUrlWithQuery(['period' => $key]) }}"
+           class="btn btn-sm {{ $period === $key ? 'btn-primary' : 'mansaba-btn-outline' }}" style="padding:0.35rem 0.7rem;">
+          {{ $label }}
+        </a>
+      @endforeach
+    </div>
+    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#resetModal">
+      <i class="icon-base ti tabler-trash me-1"></i> Atur Ulang
+    </button>
   </div>
 </div>
 
